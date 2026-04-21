@@ -38,13 +38,13 @@ const amenities = [
     title: "Sand Volleyball",
     description:
       "Enjoy a friendly or competitive game on our professional-grade sand volleyball courts. Perfectly maintained for sunny afternoon matches and evening tournaments.",
-    image: "/assets/amenities/IMG_8.jpg",
+    image: "/assets/amenities/IMG_6.jpg",
   },
   {
     title: "Resort Swimming Pool",
     description:
       "Dive into our Olympic-sized swimming pool or relax in the resort-style cabanas. The perfect oasis for family fun, fitness laps, or simply soaking up the sun.",
-    image: "/assets/amenities/IMG_6.webp",
+    image: "/assets/amenities/IMG_8.jpg",
   },
   {
     title: "Scenic Park Trail",
@@ -124,6 +124,7 @@ export function AmenitiesView() {
       <section className="max-w-7xl mx-auto px-6 py-12 space-y-24 md:space-y-32">
         {amenities.map((amenity, index) => {
           const reverse = index % 2 === 1;
+          const isLocalImage = amenity.image.startsWith("/");
           return (
             <motion.article
               key={amenity.title}
@@ -141,6 +142,7 @@ export function AmenitiesView() {
                 transition={{ ...spring, delay: 0.08 }}
               >
                 <motion.div
+                  key={amenity.image}
                   className="relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.10)] aspect-4/3"
                   whileHover={{ scale: 1.02, y: -4 }}
                   transition={spring}
@@ -151,6 +153,7 @@ export function AmenitiesView() {
                     fill
                     sizes="(max-width: 1024px) 92vw, 580px"
                     className="object-cover"
+                    loading={isLocalImage ? "eager" : "lazy"}
                   />
                 </motion.div>
               </motion.div>
