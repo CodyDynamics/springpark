@@ -121,6 +121,18 @@ export function AmenitiesView() {
         </motion.div>
       </section>
 
+      <AmenitiesSections />
+    </main>
+  );
+}
+
+type AmenitiesSectionsProps = {
+  showBackToHome?: boolean;
+};
+
+export function AmenitiesSections({ showBackToHome = true }: AmenitiesSectionsProps) {
+  return (
+    <>
       <section className="max-w-7xl mx-auto px-6 py-12 space-y-24 md:space-y-32">
         {amenities.map((amenity, index) => {
           const reverse = index % 2 === 1;
@@ -211,13 +223,15 @@ export function AmenitiesView() {
               </button>
             </motion.div>
           </motion.div>
-          <motion.div variants={item} className="mt-10">
-            <Link href="/" className="cursor-pointer text-white/70 underline underline-offset-4 transition-colors hover:text-white">
-              Back to Home
-            </Link>
-          </motion.div>
+          {showBackToHome ? (
+            <motion.div variants={item} className="mt-10">
+              <Link href="/" className="cursor-pointer text-white/70 underline underline-offset-4 transition-colors hover:text-white">
+                Back to Home
+              </Link>
+            </motion.div>
+          ) : null}
         </motion.div>
       </footer>
-    </main>
+    </>
   );
 }

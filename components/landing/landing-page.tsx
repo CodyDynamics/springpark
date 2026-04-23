@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
 
+import { AmenitiesSections } from "@/components/amenities/amenities-view";
 import { Button } from "@/components/ui/button";
 import { features, footerColumns, leagues, memberAvatars, navLinks, pros } from "@/components/landing/data";
 
@@ -50,6 +50,10 @@ function SectionHeading({
 }
 
 export function LandingPage() {
+  const scrollToAmenities = () => {
+    document.getElementById("home-amenities")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <>
       <motion.header
@@ -61,7 +65,7 @@ export function LandingPage() {
         <div className="site-container h-20 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Image src="/assets/IMG_3.svg" alt="CodyReserve Logo" width={32} height={32} />
-            <span className="text-white font-semibold text-xl tracking-tight">Springpark</span>
+            <span className="text-white font-semibold text-3xl tracking-tight">Springpark</span>
           </div>
 
           <nav className="hidden md:flex items-center gap-8">
@@ -69,7 +73,7 @@ export function LandingPage() {
               <a
                 key={item}
                 href="#"
-                className="cursor-pointer text-white/80 hover:text-white text-sm font-medium transition-colors"
+                className="cursor-pointer text-white/80 hover:text-white text-base font-bold transition-colors"
               >
                 {item}
               </a>
@@ -93,7 +97,7 @@ export function LandingPage() {
         </div>
       </motion.header>
 
-      <main>
+      <main className="overflow-x-hidden">
         <section className="pt-32 pb-20 lg:pt-48 lg:pb-32 bg-[#fafafb] overflow-hidden">
           <div className="site-container grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -240,9 +244,13 @@ export function LandingPage() {
                 private events in our sophisticated member lounges.
               </p>
               <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} transition={spring}>
-                <Link href="/amenities" className="btn-primary inline-flex cursor-pointer items-center justify-center">
+                <button
+                  type="button"
+                  onClick={scrollToAmenities}
+                  className="btn-primary inline-flex cursor-pointer items-center justify-center"
+                >
                   View Amenities
-                </Link>
+                </button>
               </motion.div>
             </motion.div>
           </div>
@@ -421,24 +429,15 @@ export function LandingPage() {
                 </button>
               </motion.div>
             </motion.div>
-            <motion.div variants={staggerItem} className="pt-12 border-t border-white/20 grid md:grid-cols-3 gap-12">
-              <div className="flex flex-col items-center">
-                <Image src="/assets/IMG_25.svg" alt="" width={24} height={24} className="mb-4" />
-                <p className="text-white text-sm">123 Racquet Club Way</p>
-                <p className="text-white text-sm">Springfield, TX 75001</p>
-              </div>
-              <div className="flex flex-col items-center">
-                <Image src="/assets/IMG_26.svg" alt="" width={24} height={24} className="mb-4" />
-                <p className="text-white text-sm">(555) 123-4567</p>
-                <p className="text-white text-sm">Mon-Sun: 7am - 10pm</p>
-              </div>
-              <div className="flex flex-col items-center">
-                <Image src="/assets/IMG_27.svg" alt="" width={24} height={24} className="mb-4" />
-                <p className="text-white text-sm">membership@springpark.com</p>
-                <p className="text-white text-sm">Response within 24hrs</p>
-              </div>
-            </motion.div>
           </motion.div>
+        </section>
+
+        <section id="home-amenities" className="bg-white pt-20">
+          <div className="site-container mb-4 text-center">
+            <h2 className="text-4xl font-bold text-[#171a1f]">Amenities</h2>
+            <p className="mt-3 text-lg text-[#565d6d]">Discover what SpringPark offers beyond the courts.</p>
+          </div>
+          <AmenitiesSections showBackToHome={false} />
         </section>
       </main>
 
@@ -484,6 +483,23 @@ export function LandingPage() {
                 </a>
               </div>
               <p className="text-sm text-white/60">Subscribe to our newsletter for court updates and event news.</p>
+            </div>
+          </div>
+          <div className="pt-12 border-t border-white/10 grid md:grid-cols-3 gap-12 mb-12">
+            <div className="flex flex-col items-center">
+              <Image src="/assets/IMG_25.svg" alt="" width={24} height={24} className="mb-4" />
+              <p className="text-white/85 text-sm">123 Racquet Club Way</p>
+              <p className="text-white/85 text-sm">Springfield, TX 75001</p>
+            </div>
+            <div className="flex flex-col items-center">
+              <Image src="/assets/IMG_26.svg" alt="" width={24} height={24} className="mb-4" />
+              <p className="text-white/85 text-sm">(555) 123-4567</p>
+              <p className="text-white/85 text-sm">Mon-Sun: 7am - 10pm</p>
+            </div>
+            <div className="flex flex-col items-center">
+              <Image src="/assets/IMG_27.svg" alt="" width={24} height={24} className="mb-4" />
+              <p className="text-white/85 text-sm">membership@springpark.com</p>
+              <p className="text-white/85 text-sm">Response within 24hrs</p>
             </div>
           </div>
           <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
